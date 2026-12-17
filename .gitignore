@@ -1,0 +1,115 @@
+# ==============================================================================
+# Secrets, Environment Variables & Credentials (NEVER commit)
+# ==============================================================================
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+secrets/
+.secrets/
+credentials*.json
+*service_account*.json
+*firebase-adminsdk*.json
+
+# ==============================================================================
+# Python Bytecode, Packaging & Caches
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==============================================================================
+# Virtual Environments
+# ==============================================================================
+.venv/
+venv/
+ENV/
+env/
+virtualenv/
+.python-version
+
+# ==============================================================================
+# Testing, Linting & Type Checking
+# ==============================================================================
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+.hypothesis/
+nosetests.xml
+
+# ==============================================================================
+# Local Databases & Data Dumps
+# ==============================================================================
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sql
+*.dump
+
+# ==============================================================================
+# Logs & Temporary Files
+# ==============================================================================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# OS & IDE / Editor Files
+# ==============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
