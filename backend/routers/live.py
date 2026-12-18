@@ -17,7 +17,7 @@ router = APIRouter(tags=["live"])
 
 
 class ConnectionManager:
-    """Manages per-user isolated WebSocket connections."""
+\
 
     def __init__(self) -> None:
         self._connections: dict[UUID, set[WebSocket]] = defaultdict(set)
@@ -68,7 +68,7 @@ async def websocket_live(
     websocket: WebSocket,
     db: AsyncSession = Depends(get_db),
 ) -> None:
-    """Authenticated per-user WebSocket stream for live masked logs and alerts."""
+    \
     token = websocket.query_params.get("token")
     user_id = decode_access_token(token) if token else None
 
@@ -86,7 +86,7 @@ async def websocket_live(
     await ws_manager.connect(user_id, websocket)
     try:
         while True:
-            # Keep connection alive and detect client disconnects
+
             await websocket.receive_text()
     except WebSocketDisconnect:
         pass

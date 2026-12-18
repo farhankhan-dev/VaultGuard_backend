@@ -20,7 +20,7 @@ _AUTH_ACTION_KEYWORDS = ("login", "auth", "signin", "sign_in", "token")
 
 
 def _extract_room(resource: str) -> str:
-    """Derive a logical vault room name from a resource path."""
+    \
     path = resource.split("?", 1)[0].strip("/")
     if not path:
         return "general"
@@ -63,7 +63,7 @@ class _UserDetectorState:
 
 
 class LiveDetector:
-    """Per-user sliding-window threat detector for live log streams."""
+\
 
     def __init__(self) -> None:
         self._states: dict[UUID, _UserDetectorState] = {}
@@ -99,7 +99,7 @@ class LiveDetector:
     async def process_batch(
         self, user_id: UUID, events: list[LogEvent]
     ) -> dict[str, Any]:
-        """Mask PII and evaluate brute-force, lateral movement, and threat score."""
+        \
         state = await self._get_state(user_id)
         async with state.lock:
             masked_events: list[dict[str, Any]] = []
@@ -126,7 +126,7 @@ class LiveDetector:
                 bf_cutoff = ts - timedelta(seconds=BRUTE_FORCE_WINDOW_SECONDS)
                 lat_cutoff = ts - timedelta(seconds=LATERAL_WINDOW_SECONDS)
 
-                # 1. Brute-force detection (10+ failed logins in 60s followed by success -> BREACH)
+
                 if _is_auth_action(event.action):
                     ip_failures = state.failed_logins_by_ip[ip]
                     self._prune_deque(ip_failures, bf_cutoff)
@@ -175,7 +175,7 @@ class LiveDetector:
                             state.recent_alerts.append(alert)
                             ip_failures.clear()
 
-                # 2. Lateral movement detection (3+ vault rooms in 2 minutes by IP or session)
+
                 ip_rooms = state.rooms_by_ip[ip]
                 self._prune_room_deque(ip_rooms, lat_cutoff)
                 ip_rooms.append((ts, room))
@@ -215,7 +215,7 @@ class LiveDetector:
                     new_alerts.append(alert)
                     state.recent_alerts.append(alert)
 
-                # 3. High bytes_out anomaly
+
                 if event.bytes_out is not None and event.bytes_out >= LARGE_EXFIL_BYTES:
                     self._upgrade_room_status(state.room_status, room, "suspicious")
                     alert = {
@@ -233,7 +233,7 @@ class LiveDetector:
                     new_alerts.append(alert)
                     state.recent_alerts.append(alert)
 
-            # Prune recent_alerts to last 120s relative to latest_ts
+
             alert_cutoff = latest_ts - timedelta(seconds=LATERAL_WINDOW_SECONDS)
             while state.recent_alerts:
                 first_ts = datetime.fromisoformat(state.recent_alerts[0]["timestamp"])

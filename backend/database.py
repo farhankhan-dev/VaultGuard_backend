@@ -13,11 +13,11 @@ from config import get_settings
 
 
 class Base(DeclarativeBase):
-    """SQLAlchemy declarative base for all ORM models."""
+    pass
 
 
 def normalize_database_url(raw_url: str) -> str:
-    """Normalize PostgreSQL URLs for SQLAlchemy + psycopg v3 and enforce SSL."""
+    \
     url = raw_url.strip()
 
     if url.startswith("postgres://"):
@@ -56,14 +56,14 @@ AsyncSessionLocal = async_sessionmaker(
 
 
 async def init_db() -> None:
-    """Create database tables on startup if they do not exist."""
-    import models  # noqa: F401  Ensure all models are registered on Base.metadata
+    \
+    import models
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """FastAPI dependency yielding an async SQLAlchemy session."""
+    \
     async with AsyncSessionLocal() as session:
         yield session

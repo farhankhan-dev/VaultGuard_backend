@@ -5,7 +5,6 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
-# --- Auth ---
 class AuthRequest(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=8, max_length=128)
@@ -16,7 +15,6 @@ class TokenResponse(BaseModel):
     token_type: Literal["bearer"] = "bearer"
 
 
-# --- API Keys ---
 class APIKeyCreate(BaseModel):
     label: str = Field(..., min_length=1, max_length=100)
 
@@ -36,7 +34,6 @@ class APIKeyOut(BaseModel):
     created_at: datetime
 
 
-# --- Investigations ---
 class InvestigationCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
     threat_score: int = Field(..., ge=0, le=100)
@@ -66,7 +63,6 @@ class InvestigationDetail(BaseModel):
     created_at: datetime
 
 
-# --- Live Log Ingest ---
 class LogEvent(BaseModel):
     timestamp: datetime
     ip: str = Field(..., min_length=1, max_length=64)

@@ -13,19 +13,19 @@ _DIGIT_ACCT_RE = re.compile(r"\b\d{4}[\s-]?\d{4}[\s-]?\d{0,7}[\s-]?(\d{4})\b")
 
 
 def mask_email(value: str) -> str:
-    """Mask an email address, preserving first character and domain."""
+    \
     return _EMAIL_RE.sub(r"\1***@\2", value)
 
 
 def mask_account_numbers(value: str) -> str:
-    """Mask account numbers and card-like digit sequences."""
+    \
     masked = _PREFIXED_ACCT_RE.sub("[REDACTED_ACCT]", value)
     masked = _DIGIT_ACCT_RE.sub(r"****\1", masked)
     return masked
 
 
 def mask_username(value: str) -> str:
-    """Mask a username or email identifier before processing or broadcasting."""
+    \
     stripped = value.strip()
     if not stripped:
         return "***"
@@ -37,12 +37,12 @@ def mask_username(value: str) -> str:
 
 
 def mask_text(value: str) -> str:
-    """Mask embedded emails and account numbers in free-form strings."""
+    \
     return mask_account_numbers(mask_email(value))
 
 
 def mask_log_event(event: LogEvent) -> dict[str, Any]:
-    """Return a PII-masked dictionary representation of a LogEvent."""
+    \
     return {
         "timestamp": event.timestamp.isoformat(),
         "ip": event.ip,

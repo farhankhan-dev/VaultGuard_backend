@@ -22,7 +22,7 @@ async def signup(
     payload: AuthRequest,
     db: AsyncSession = Depends(get_db),
 ) -> TokenResponse:
-    """Register a new user and return a signed JWT access token."""
+    \
     normalized_email = payload.email.strip().lower()
     existing = await db.execute(select(User).where(User.email == normalized_email))
     if existing.scalar_one_or_none() is not None:
@@ -50,7 +50,7 @@ async def login(
     payload: AuthRequest,
     db: AsyncSession = Depends(get_db),
 ) -> TokenResponse:
-    """Authenticate an existing user and return a signed JWT access token."""
+    \
     normalized_email = payload.email.strip().lower()
     result = await db.execute(select(User).where(User.email == normalized_email))
     user = result.scalar_one_or_none()

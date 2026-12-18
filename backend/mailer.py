@@ -11,7 +11,7 @@ logger = logging.getLogger("vaultguard.mailer")
 
 
 class AlertMailer:
-    """Sends breach alert emails via Resend API with per-(user_id, ip) cooldown."""
+\
 
     def __init__(self) -> None:
         self._last_sent: dict[tuple[UUID, str], float] = {}
@@ -36,7 +36,7 @@ class AlertMailer:
         threat_score: int,
         compromised_rooms: list[str],
     ) -> None:
-        """Send an email alert if cooldown has elapsed, or log gracefully if unset."""
+        \
         if not await self._should_send(user_id, intruder_ip):
             logger.info(
                 "Skipping breach email for user=%s ip=%s due to cooldown.",

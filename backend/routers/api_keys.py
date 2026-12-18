@@ -22,7 +22,7 @@ async def create_api_key(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> APIKeyCreatedResponse:
-    """Generate a new log-forwarder API key; raw key is returned only once."""
+    \
     raw_key, key_hash = generate_api_key()
     api_key = APIKey(
         user_id=current_user.id,
@@ -46,7 +46,7 @@ async def list_api_keys(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> list[APIKeyOut]:
-    """List all API keys belonging to the authenticated user."""
+    \
     result = await db.execute(
         select(APIKey)
         .where(APIKey.user_id == current_user.id)
@@ -62,7 +62,7 @@ async def delete_api_key(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> None:
-    """Delete an API key if owned by the authenticated user."""
+    \
     result = await db.execute(select(APIKey).where(APIKey.id == key_id))
     api_key = result.scalar_one_or_none()
     if api_key is None:

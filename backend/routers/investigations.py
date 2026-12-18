@@ -26,7 +26,7 @@ async def create_investigation(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> InvestigationDetail:
-    """Save an investigation report for the authenticated user."""
+    \
     investigation = Investigation(
         user_id=current_user.id,
         title=payload.title.strip(),
@@ -46,7 +46,7 @@ async def list_investigations(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> list[InvestigationSummary]:
-    """List saved investigations for the authenticated user, newest first."""
+    \
     result = await db.execute(
         select(Investigation)
         .where(Investigation.user_id == current_user.id)
@@ -62,7 +62,7 @@ async def get_investigation(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> InvestigationDetail:
-    """Fetch a full investigation report if owned by the authenticated user."""
+    \
     result = await db.execute(
         select(Investigation).where(Investigation.id == investigation_id)
     )
@@ -86,7 +86,7 @@ async def delete_investigation(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> None:
-    """Delete an investigation report if owned by the authenticated user."""
+    \
     result = await db.execute(
         select(Investigation).where(Investigation.id == investigation_id)
     )

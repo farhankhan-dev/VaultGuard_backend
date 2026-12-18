@@ -52,7 +52,7 @@ async def ingest_logs(
     background_tasks: BackgroundTasks,
     user: User = Depends(_authenticate_api_key),
 ) -> IngestResponse:
-    """Ingest a batch of live log events, mask PII, run detector, and stream."""
+    \
     settings = get_settings()
 
     content_length = request.headers.get("content-length")

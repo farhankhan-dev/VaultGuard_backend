@@ -18,14 +18,14 @@ bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def hash_password(password: str) -> str:
-    """Hash a password using bcrypt (UTF-8, truncated to bcrypt's 72-byte limit)."""
+    \
     pw_bytes = password.encode("utf-8")[:72]
     salt = bcrypt.gensalt(rounds=12)
     return bcrypt.hashpw(pw_bytes, salt).decode("utf-8")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify a plaintext password against a stored bcrypt hash."""
+    \
     pw_bytes = plain_password.encode("utf-8")[:72]
     try:
         return bcrypt.checkpw(pw_bytes, hashed_password.encode("utf-8"))
@@ -34,7 +34,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 
 def create_access_token(user_id: UUID) -> str:
-    """Create a signed HS256 JWT access token for the given user ID."""
+    \
     settings = get_settings()
     now = datetime.now(timezone.utc)
     payload = {
@@ -49,7 +49,7 @@ def create_access_token(user_id: UUID) -> str:
 
 
 def decode_access_token(token: str) -> UUID | None:
-    """Decode and validate a JWT access token, returning the user UUID or None."""
+    \
     settings = get_settings()
     try:
         payload = jwt.decode(
@@ -68,12 +68,12 @@ def decode_access_token(token: str) -> UUID | None:
 
 
 def hash_api_key(raw_key: str) -> str:
-    """Return the SHA-256 hex digest of an API key."""
+    \
     return hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
 
 
 def generate_api_key() -> tuple[str, str]:
-    """Generate a new URL-safe API key and its SHA-256 hash."""
+    \
     raw_key = secrets.token_urlsafe(32)
     return raw_key, hash_api_key(raw_key)
 
@@ -82,7 +82,7 @@ async def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: AsyncSession = Depends(get_db),
 ) -> User:
-    """FastAPI dependency that authenticates the caller via Bearer JWT."""
+    \
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
